@@ -2,7 +2,16 @@
 
 ![Operations Overview](screenshots/operations_overview.png)
 
-![Agency Performance](screenshots/agency_performance.png)
+![Agency Performance](screenshots/agency_performance.png)## Data Architecture
+
+### Semantic Model
+![NYC 311 Semantic Model](screenshots/semantic_model.png)
+
+### Gold Layer Tables
+![Gold Layer Tables](screenshots/gold_layer_tables.png)
+
+### Fabric Workspace Lineage
+![Workspace Lineage](screenshots/workspace_lineage.png)
 
 An end-to-end analytics project using Microsoft Fabric to analyse NYC 311 service requests from January 2023 to December 2025.
 
