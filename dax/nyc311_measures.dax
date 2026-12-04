@@ -1,0 +1,128 @@
+-- 1. Total Requests
+Total Requests =
+DISTINCTCOUNT(gold_fact_requests[unique_key])
+
+
+-- 2. Closed Requests
+Closed Requests =
+CALCULATE(
+    [Total Requests],
+    gold_fact_requests[status] = "Closed"
+)
+
+
+-- 3. Open Backlog
+Open Backlog =
+CALCULATE(
+    [Total Requests],
+    gold_fact_requests[status] <> "Closed"
+)
+
+
+-- 4. Open Backlog %
+Open Backlog % =
+DIVIDE([Open Backlog], [Total Requests], 0)
+
+
+-- 5. Average Resolution Hours
+Average Resolution Hours =
+AVERAGE(gold_fact_requests[resolution_hours])
+
+
+-- 6. Median Resolution Hours
+Median Resolution Hours =
+MEDIAN(gold_fact_requests[resolution_hours])
+
+
+-- 7. P90 Resolution Hours
+P90 Resolution Hours =
+PERCENTILEX.INC(
+    FILTER(
+        gold_fact_requests,
+        NOT ISBLANK(gold_fact_requests[resolution_hours])
+    ),
+    gold_fact_requests[resolution_hours],
+    0.90
+)
+
+
+-- 8. SLA Eligible Requests
+SLA Eligible Requests =
+CALCULATE(
+    [Total Requests],
+    NOT ISBLANK(gold_fact_requests[due_date])
+)
+
+
+-- 9. SLA Breach Count
+SLA Breach Count =
+VAR SnapshotDate = DATE(2025, 12, 31)
+RETURN
+CALCULATE(
+    [Total Requests],
+    FILTER(
+        gold_fact_requests,
+        NOT ISBLANK(gold_fact_requests[due_date])
+            &&
+        (
+            (
+                NOT ISBLANK(gold_fact_requests[closed_date])
+                &&
+                gold_fact_requests[closed_date] > gold_fact_requests[due_date]
+            )
+            ||
+            (
+                ISBLANK(gold_fact_requests[closed_date])
+                &&
+                gold_fact_requests[due_date] < SnapshotDate
+            )
+        )
+    )
+)
+
+
+-- 10. SLA Breach %
+SLA Breach % =
+DIVIDE([SLA Breach Count], [SLA Eligible Requests], 0)
+
+
+-- 11. Previous Year Requests
+Previous Year Requests =
+CALCULATE(
+    [Total Requests],
+    DATEADD(gold_dim_date[date], -1, YEAR)
+)
+
+
+-- 12. YoY Growth % (2025 vs 2024)
+YoY Growth % =
+VAR CurrentYearRequests =
+    CALCULATE(
+        [Total Requests],
+        REMOVEFILTERS(gold_dim_date),
+        gold_dim_date[year] = 2025
+    )
+VAR PreviousYearRequests =
+    CALCULATE(
+        [Total Requests],
+        REMOVEFILTERS(gold_dim_date),
+        gold_dim_date[year] = 2024
+    )
+RETURN
+    DIVIDE(
+        CurrentYearRequests - PreviousYearRequests,
+        PreviousYearRequests,
+        0
+    )
+
+
+-- 13. Average Monthly Requests
+Average Monthly Requests =
+AVERAGEX(
+    SUMMARIZE(
+        gold_dim_date,
+        gold_dim_date[year],
+        gold_dim_date[month]
+    ),
+    [Total Requests]
+)

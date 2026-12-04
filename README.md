@@ -47,6 +47,12 @@ The objective of this project is to analyse:
 - Power BI
 - GitHub
 
+## Project Files
+
+- `screenshots/` – Power BI dashboard screenshots.
+- `sql/validation_queries.sql` – SQL queries used to validate agency backlogs, borough backlogs, and missing closure dates.
+- `dax/nyc311_measures.dax` – Documentation of the 13 DAX measures used in the semantic model.
+
 ## 4. Data Architecture
 
 The project follows the Medallion Architecture.
