@@ -62,6 +62,8 @@ The project follows the Medallion Architecture.
 - Stored raw data in the Lakehouse.
 - Created the `bronze_311_raw` table.
 
+**Ingestion Orchestration:** Data ingestion was executed manually through the Fabric notebook `01_ingest_bronze`. A scheduled Fabric Data Pipeline (`pl_311_daily`) has not been implemented.
+
 ### Silver Layer
 - Performed data quality checks.
 - Checked missing values and duplicate request IDs.
