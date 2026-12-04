@@ -219,11 +219,13 @@ These recommendations are based on observed patterns in the dataset and identify
 - Resolution-time averages can be influenced by unusually long-running requests. P90 is included to provide additional context.
 - The dataset covers January 2023 through December 2025.
 
-## 12. Row-Level Security
+## 12. Row-Level Security (RLS)
 
-Created a `BoroughManager` role with a Brooklyn-level filter in the semantic model.
+Created a `BoroughManager` security role in the semantic model with a Brooklyn-only filter.
 
-Testing the role through the model interface was blocked by a Single Sign-On limitation. The role configuration was saved, but successful end-to-end RLS testing has not yet been verified.
+The role configuration was saved successfully. However, testing through **Test as role** was blocked by a Microsoft Fabric Single Sign-On (SSO) limitation.
+
+No members have been assigned to the role, and end-to-end RLS functionality remains unverified.
 
 ## 13. Project Objective
 
