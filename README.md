@@ -1,8 +1,10 @@
 # NYC 311 Service Requests Analytics | Microsoft Fabric
 
-![Operations Overview](screenshots/operations_overview.png)
+<img width="1147" height="643" alt="Operation_overview" src="https://github.com/user-attachments/assets/30457761-7b61-4280-aade-7a5997507ff3" />
 
-![Agency Performance](screenshots/agency_performance.png)## Data Architecture
+<img width="1157" height="637" alt="Agency_performance" src="https://github.com/user-attachments/assets/80039583-b0e9-4bb6-ac99-bc836b488a63" />
+
+## Data Architecture
 
 ### Semantic Model
 ![NYC 311 Semantic Model](screenshots/semantic_model.png)
